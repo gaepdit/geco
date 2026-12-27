@@ -80,9 +80,7 @@
                                 Name:
                                 <asp:Label ID="lblContactName" runat="server"></asp:Label><br />
                                 Telephone:
-                                <asp:Label ID="lblTelephone" runat="server"></asp:Label>&nbsp;
-                                Ext:
-                                <asp:Label ID="lblExt" runat="server"></asp:Label><br />
+                                <asp:Label ID="lblTelephone" runat="server"></asp:Label><br />
                                 Fax:
                                 <asp:Label ID="lblFax" runat="server"></asp:Label><br />
                                 Email:

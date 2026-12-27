@@ -278,7 +278,7 @@
                                         <%= info.Mail.City %>, <%= info.Mail.State %> <%= info.Mail.PostalCode %><br />
                                         <% If Not String.IsNullOrEmpty(info.Mail.Telephone) Then %>
                                         <br />
-                                        <%= info.Mail.Telephone %>
+                                        <%: info.Mail.Telephone %>
                                         <% If Not String.IsNullOrEmpty(info.Mail.Email) Then %>
                                         <br />
                                         <%= info.Mail.Email%><br />

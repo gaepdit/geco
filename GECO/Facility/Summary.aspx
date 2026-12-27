@@ -131,7 +131,7 @@
             <asp:TemplateField HeaderText="Assigned staff">
                 <ItemTemplate>
                     <asp:Label ID="Label1" runat="server" Text='<%# Eval("Assigned staff") %>' /><br />
-                    <asp:Label ID="Lable3" runat="server" Text='<%# Eval("Staff phone number") %>' /><br />
+                    <%#: Eval("Staff phone number") %><br />
                     <asp:Label ID="Label2" runat="server" Text='<%# Eval("Staff email") %>' />
                 </ItemTemplate>
             </asp:TemplateField>

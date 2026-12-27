@@ -130,7 +130,7 @@ Public Class Permit_Application
             tContact.AddTableRow("Assigned Staff", .FullName)
 
             If .ActiveEmployee Then
-                tContact.AddTableRow("Phone", .PhoneNumber)
+                tContact.AddTableRow("Phone", Server.HtmlEncode(.PhoneNumber))
 
                 If Not String.IsNullOrEmpty(.Email) Then
                     Dim anchor As New HyperLink With {

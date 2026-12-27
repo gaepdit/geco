@@ -149,15 +149,6 @@ Partial Public Class TN_Default
     Protected WithEvents lblTelephone As Global.System.Web.UI.WebControls.Label
 
     '''<summary>
-    '''lblExt control.
-    '''</summary>
-    '''<remarks>
-    '''Auto-generated field.
-    '''To modify move field declaration from designer file to code-behind file.
-    '''</remarks>
-    Protected WithEvents lblExt As Global.System.Web.UI.WebControls.Label
-
-    '''<summary>
     '''lblFax control.
     '''</summary>
     '''<remarks>

@@ -96,7 +96,7 @@ Partial Class EventRegistration_EventDetails
         litEventDetails.Text &= "<p><strong>Contact:</strong>"
         litEventDetails.Text &= "<br />" & GetNullableString(dr.Item("strFirstName"))
         litEventDetails.Text &= " " & GetNullableString(dr.Item("strLastName"))
-        litEventDetails.Text &= "<br />" & GetNullableString(dr.Item("NUMWEBPHONENUMBER"))
+        litEventDetails.Text &= "<br />" & Server.HtmlEncode(GetNullableString(dr.Item("NUMWEBPHONENUMBER")))
         litEventDetails.Text &= "<br /><a href='mailto:" & GetNullableString(dr.Item("strEmailAddress"))
         litEventDetails.Text &= "'>" & GetNullableString(dr.Item("strEmailAddress")) & "</a></p>"
 

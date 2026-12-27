@@ -28,7 +28,9 @@
         End Function
 
         Public Shared Function FormatPhoneNumber(unformattedPhone As String) As String
-            If String.IsNullOrEmpty(unformattedPhone) OrElse unformattedPhone.Length < 10 OrElse Not IsNumeric(unformattedPhone) Then
+            ' Legacy numbers contain only digits, with an optional extension after the first ten.
+            If String.IsNullOrEmpty(unformattedPhone) OrElse unformattedPhone.Length < 10 OrElse
+                unformattedPhone Like "*[!0-9]*" Then
                 Return unformattedPhone
             End If
 

@@ -315,7 +315,7 @@
                         <ItemTemplate><%# Eval("Email") %></ItemTemplate>
                     </asp:TemplateField>
                     <asp:TemplateField HeaderText="Phone">
-                        <ItemTemplate><%# Eval("PhoneNumber") %></ItemTemplate>
+                        <ItemTemplate><%#: Eval("PhoneNumber") %></ItemTemplate>
                     </asp:TemplateField>
                     <asp:TemplateField HeaderText="Controls">
                         <ItemTemplate>

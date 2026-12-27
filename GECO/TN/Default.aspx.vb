@@ -48,7 +48,6 @@ Partial Class TN_Default
 
     Private Sub getEPDContact(epdid As String)
         Dim EPDFaxNumber As String
-        Dim EPDTelephone As String
 
         Try
             Dim query = "select * from EPDUSERPROFILES where NUMUSERID = @epdid"
@@ -67,8 +66,7 @@ Partial Class TN_Default
                 If Convert.IsDBNull(dr.Item("STRPHONE")) Then
                     lblEPDTelephone.Text = "404-363-7000 (ask For Source Monitoring Unit)"
                 Else
-                    EPDTelephone = CStr(dr.Item("STRPHONE"))
-                    lblEPDTelephone.Text = EPDTelephone.Substring(0, 3) & "-" & EPDTelephone.Substring(3, 3) & "-" & EPDTelephone.Substring(6)
+                    lblEPDTelephone.Text = Server.HtmlEncode(Person.FormatPhoneNumber(CStr(dr.Item("STRPHONE"))))
                 End If
 
                 If Convert.IsDBNull(dr.Item("STRFAX")) Then
@@ -129,11 +127,6 @@ Partial Class TN_Default
 
         Dim FirstName As String
         Dim LastName As String
-        Dim Telephone As String
-        Dim AreaCode As String = ""
-        Dim Prefix As String = ""
-        Dim TelNbr As String = ""
-        Dim TelExt As String = ""
         Dim Fax As String
         Dim StartDate As Date
         Dim StaffResponsible As String
@@ -167,32 +160,8 @@ Partial Class TN_Default
 
             If Convert.IsDBNull(dr("strTelephone")) Then
                 lblTelephone.Text = "404-363-7000 (ask for Source Monitoring Unit)"
-                lblExt.Text = ""
             Else
-                Telephone = GetNullableString(dr.Item("strTelephone"))
-                If Telephone.Length() > 10 Then
-                    AreaCode = Left(Telephone, 3)
-                    Prefix = Telephone.Substring(3, 3)
-                    TelNbr = Telephone.Substring(6, 4)
-                    TelExt = Telephone.Substring(10)
-                End If
-
-                If Telephone.Length() = 10 Then
-                    AreaCode = Left(Telephone, 3)
-                    Prefix = Telephone.Substring(3, 3)
-                    TelNbr = Telephone.Substring(6)
-                    TelExt = ""
-                End If
-
-                If Telephone.Length() < 10 Then
-                    AreaCode = ""
-                    Prefix = ""
-                    TelNbr = ""
-                    TelExt = ""
-                End If
-
-                lblTelephone.Text = AreaCode & "-" & Prefix & "-" & TelNbr
-                lblExt.Text = TelExt
+                lblTelephone.Text = Server.HtmlEncode(Person.FormatPhoneNumber(CStr(dr.Item("strTelephone"))))
             End If
 
             If Convert.IsDBNull(dr("strFax")) Then
